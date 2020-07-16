@@ -1,4 +1,3 @@
-# Installation Guide
 Here you can find all the steps to run a node as a [service requester](#Running-a-Node-as-a-Service-Requester) or as a [service provider](#Running-as-a-service-provider). This installation guide is tailored to a Linux installation, but it should work on Windows too.
 
 ## EOS Accounts
