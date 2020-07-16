@@ -2,7 +2,7 @@
 
 ### Table of Contents
 #### Introduction
-* What is BlockBase and why is it needed
+* [What is BlockBase and why is it needed](What-is-BlockBase-and-why-is-it-needed)
 * How does BlockBase work and how is it related to EOS and the EOSIO ecosystem
 * Comparing a Sql Database to BlockBase
 
