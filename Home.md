@@ -12,9 +12,10 @@
 
 #### [Installation Guide](Installation-Guide)
 1. [EOS accounts](Installation-Guide#eos-accounts)
-2. Software prerequisites
-3. Node configuration
-4. Checking the configuration
+2. [Software prerequisites](Installation-Guide#software-prerequisites)
+3. [Configuring the node](Installation-Guide#configuring-the-node)
+4. [Checking the configuration](Installation-Guide#checking-if-everything-is-correctly-configured)
+5. [Protecting your web interface](Installation-Guide#protecting-your-web-interface)
 
 #### Running a Node as a Service Requester
 * Configuring the requester
