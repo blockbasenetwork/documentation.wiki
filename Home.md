@@ -7,12 +7,12 @@
 * Comparing a Sql Database to BlockBase
 
 #### Original Documentation
-* BlockBase whitepaper
-* BlockBase whitepaper TL;DR
+* [BlockBase whitepaper](https://github.com/blockbasenetwork/documentation/blob/master/WhitePaper.md)
+* [BlockBase whitepaper tl;dr version](https://github.com/blockbasenetwork/documentation/blob/master/WhitePaper-tldr.md)
 
-#### Installation Guide
-1. Software prerequisites
-2. EOS accounts
+#### [Installation Guide](Installation-Guide)
+1. [EOS accounts](Installation-Guide#eos-accounts)
+2. Software prerequisites
 3. Node configuration
 4. Checking the configuration
 
