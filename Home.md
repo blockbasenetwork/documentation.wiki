@@ -17,12 +17,16 @@
 4. [Checking the configuration](Installation-Guide#checking-if-everything-is-correctly-configured)
 5. [Protecting your web interface](Installation-Guide#protecting-your-web-interface)
 
-#### Running a Node as a Service Requester
-* Configuring the requester
-* Requesting a sidechain
-	* What should you consider
-	* Making sure your sidechain lives
-* Sidechain lifecycle and maintenance
+#### [Running a Node as a Service Requester](Running-a-Node-as-a-Service-Requester)
+1. [Configuring the sidechain](Running-a-Node-as-a-Service-Requester#step-1---configuring-the-sidechain)
+	* [Understanding the costs](Running-a-Node-as-a-Service-Requester#understanding-the-costs)
+	* [Choosing the right network](Running-a-Node-as-a-Service-Requester#choosing-the-right-network)
+	* [Adding reserved seats](Running-a-Node-as-a-Service-Requester#adding-reserved-seats)
+2. [Configuring the data security](Running-a-Node-as-a-Service-Requester#step-2---configuring-the-data-security)
+3. [Requesting the sidechain](Running-a-Node-as-a-Service-Requester#step-3---requesting-the-sidechain)
+4. [Starting the sidechain maintenance](Running-a-Node-as-a-Service-Requester#step-3---requesting-the-sidechain)
+5. Making sure your sidechain lives
+#### Sidechain lifecycle and maintenance
 	* Candidature phase
 	* Node selection phase
 	* IP encryption and sharing phase
