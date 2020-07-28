@@ -26,15 +26,18 @@
 3. [Requesting the sidechain](Running-a-Node-as-a-Service-Requester#step-3---requesting-the-sidechain)
 4. [Starting the sidechain maintenance](Running-a-Node-as-a-Service-Requester#step-3---requesting-the-sidechain)
 5. Making sure your sidechain lives
-#### Sidechain lifecycle and maintenance
+
+#### About the sidechain lifecycle and maintenance
+1. Sidechain phases
 	* Candidature phase
 	* Node selection phase
 	* IP encryption and sharing phase
 	* IP retrieval and peer-to-peer communication phase
 	* Block production phase
-* Pausing a sidechain
-* Ending a sidechain
-* Using a sidechain to store database operations
+2. Maintenance of a sidechain
+	* Starting a sidechain
+	* Pausing a sidechain
+	* Ending a sidechain
 
 #### Running a Node as a Service Provider
 * Configuring the provider
