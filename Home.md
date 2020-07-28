@@ -39,7 +39,7 @@
 	* Pausing a sidechain
 	* Ending a sidechain
 
-#### Running a Node as a Service Provider
-* Configuring the provider
-	* Manual mode vs automatic mode
-	* What should you consider
+#### [Running a Node as a Service Provider](Running-a-Node-as-a-Service-Provider)
+1. [Sidechain participation dynamics](Running-a-Node-as-a-Service-Provider#sidechain-participation-dynamics)
+2. [Manually applying to participate on a sidechain](Running-a-Node-as-a-Service-Provider#manually-applying-to-participate-on-a-sidechain)
+3. [Automatically applying to participate on sidechains](Running-a-Node-as-a-Service-Provider#automatically-applying-to-participate-on-sidechains)
