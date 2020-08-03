@@ -32,7 +32,7 @@
 2. [Manually applying to participate on a sidechain](Running-a-Node-as-a-Service-Provider#manually-applying-to-participate-on-a-sidechain)
 3. [Automatically applying to participate on sidechains](Running-a-Node-as-a-Service-Provider#automatically-applying-to-participate-on-sidechains)
 
-#### [Sidechain Lifecycle and Maintenance](Sidechain-Lifecycle-and-Maintenance)
+#### [Sidechain Life Cycle and Maintenance](Sidechain-Life-Cycle-and-Maintenance)
 1. Sidechain phases
 	* Candidature phase
 	* Node selection phase
