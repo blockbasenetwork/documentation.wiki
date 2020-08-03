@@ -27,7 +27,12 @@
 4. [Starting the sidechain maintenance](Running-a-Node-as-a-Service-Requester#step-3---requesting-the-sidechain)
 5. Making sure your sidechain lives
 
-#### About the sidechain lifecycle and maintenance
+#### [Running a Node as a Service Provider](Running-a-Node-as-a-Service-Provider)
+1. [Sidechain participation dynamics](Running-a-Node-as-a-Service-Provider#sidechain-participation-dynamics)
+2. [Manually applying to participate on a sidechain](Running-a-Node-as-a-Service-Provider#manually-applying-to-participate-on-a-sidechain)
+3. [Automatically applying to participate on sidechains](Running-a-Node-as-a-Service-Provider#automatically-applying-to-participate-on-sidechains)
+
+#### Sidechain lifecycle and maintenance
 1. Sidechain phases
 	* Candidature phase
 	* Node selection phase
@@ -38,8 +43,3 @@
 	* Starting a sidechain
 	* Pausing a sidechain
 	* Ending a sidechain
-
-#### [Running a Node as a Service Provider](Running-a-Node-as-a-Service-Provider)
-1. [Sidechain participation dynamics](Running-a-Node-as-a-Service-Provider#sidechain-participation-dynamics)
-2. [Manually applying to participate on a sidechain](Running-a-Node-as-a-Service-Provider#manually-applying-to-participate-on-a-sidechain)
-3. [Automatically applying to participate on sidechains](Running-a-Node-as-a-Service-Provider#automatically-applying-to-participate-on-sidechains)
