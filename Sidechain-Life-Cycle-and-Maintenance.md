@@ -13,7 +13,9 @@ After there are enough candidates the node selection phase starts. This selectio
 
 ### IP encryption and sharing phase
 During this phase, the nodes there were selected for production will encrypt their IPs with the public keys of a subset of the network, and send those encrypted IPs to the smart contract. We do it this way so as to protect the nodes in the network from exposing their IPs to the internet. 
-### IP retrieval and peer-to-peer communication phase: During this phase, the nodes retrieve other nodes IPs and decrypt them with their private key and connect to those nodes.
+
+### IP retrieval and peer-to-peer communication phase
+During this phase, the nodes retrieve other nodes IPs and decrypt them with their private key and connect to those nodes.
 
 ### Block production phase
 This is the final phase of the sidechain, where the production starts and is maintained. During this phase all nodes enter into production mode, and the requester chooses the next node to produce in a round-robin fashion, enforced by the smart contract. If at this stage the sidechain still has available seats, it will then open again the candidature phase, while maintaining the production phase on. So other candidates may join the producing network. If for some reason the number of providers falls because they start leaving the network, when it reaches less than 40% of the requested providers the sidechain production phase pauses until there are enough candidates again.
