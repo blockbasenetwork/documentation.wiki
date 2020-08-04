@@ -33,12 +33,13 @@
 3. [Automatically applying to participate on sidechains](Running-a-Node-as-a-Service-Provider#automatically-applying-to-participate-on-sidechains)
 
 #### [Sidechain Life Cycle and Maintenance](Sidechain-Life-Cycle-and-Maintenance)
-1. Sidechain phases
-	* Candidature phase
-	* Node selection phase
-	* IP encryption and sharing phase
-	* IP retrieval and peer-to-peer communication phase
-	* Block production phase
+1. [Sidechain phases](Sidechain-Life-Cycle-and-Maintenance#sidechain-phases)
+	* [Configuration phase](Sidechain-Life-Cycle-and-Maintenance#configuration-phase)
+	* [Candidature phase](Sidechain-Life-Cycle-and-Maintenance#candidature-phase)
+	* [Node selection phase](Sidechain-Life-Cycle-and-Maintenance#node-selection-phase)
+	* [IP encryption and sharing phase](Sidechain-Life-Cycle-and-Maintenance#ip-encryption-and-sharing-phase)
+	* [IP retrieval and peer-to-peer communication phase](Sidechain-Life-Cycle-and-Maintenance#ip-retrieval-and-peer-to-peer-communication-phase)
+	* [Block production phase](Sidechain-Life-Cycle-and-Maintenance#block-production-phase)
 2. Maintenance of a sidechain
 	* Starting a sidechain
 	* Pausing a sidechain
