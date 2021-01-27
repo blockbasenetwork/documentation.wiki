@@ -103,5 +103,216 @@ typedef eosio::multi_index<eosio::name("ipaddress"), ipaddress> ipsIndex;
 Stores the encrypted ip addresses of the participating producers so peers can connect to other peers.
 
 ***
+_**Contract State**_
+```cpp
+struct [[eosio::table]] contractst {
+    eosio::name key;
+    bool has_chain_started;
+    bool is_configuration_phase;
+    bool is_candidature_phase;
+    bool is_secret_sending_phase;
+    bool is_ip_sending_phase;
+    bool is_ip_retrieving_phase;
+    bool is_production_phase;
+    uint64_t primary_key() const { return key.value; }
+};
+typedef eosio::multi_index<eosio::name("contractst"), contractst> stateIndex;
+```
+Stores the current state of each phase of the chain.
+
+***
+_**Contract Information**_
+```cpp
+struct [[eosio::table]] contractinfo {
+    eosio::name key;
+    uint64_t max_payment_per_block_validator_producers;
+    uint64_t max_payment_per_block_history_producers;
+    uint64_t max_payment_per_block_full_producers;
+    uint64_t min_payment_per_block_validator_producers;
+    uint64_t min_payment_per_block_history_producers;
+    uint64_t min_payment_per_block_full_producers;
+    uint64_t min_candidature_stake;
+    uint32_t number_of_validator_producers_required;
+    uint32_t number_of_history_producers_required;
+    uint32_t number_of_full_producers_required;
+    uint32_t candidature_phase_duration_in_seconds;
+    uint32_t secret_sending_phase_duration_in_seconds;
+    uint32_t ip_sending_phase_duration_in_seconds;
+    uint32_t ip_retrieval_phase_duration_in_seconds;
+    uint32_t candidature_phase_end_date_in_seconds;
+    uint32_t secret_sending_phase_end_date_in_seconds;
+    uint32_t ip_sending_phase_end_date_in_seconds;
+    uint32_t ip_retrieval_phase_end_date_in_seconds;
+    uint32_t block_time_in_seconds;
+    uint32_t num_blocks_between_settlements;
+    uint64_t block_size_in_bytes;
+    uint64_t primary_key() const { return key.value; }
+};
+typedef eosio::multi_index<eosio::name("contractinfo"), contractinfo> infoIndex;
+```
+Stores all the configurations of the chain.
+
+***
+_**Configuration Change**_
+```cpp
+struct [[eosio::table]] configchange {
+    eosio::name key;
+    uint64_t max_payment_per_block_validator_producers;
+    uint64_t max_payment_per_block_history_producers;
+    uint64_t max_payment_per_block_full_producers;
+    uint64_t min_payment_per_block_validator_producers;
+    uint64_t min_payment_per_block_history_producers;
+    uint64_t min_payment_per_block_full_producers;
+    uint64_t min_candidature_stake;
+    uint32_t number_of_validator_producers_required;
+    uint32_t number_of_history_producers_required;
+    uint32_t number_of_full_producers_required;
+    uint32_t block_time_in_seconds;
+    uint32_t num_blocks_between_settlements;
+    uint64_t block_size_in_bytes;
+    uint64_t config_changed_time_in_seconds;
+    uint64_t primary_key() const { return key.value; }
+};
+typedef eosio::multi_index<eosio::name("configchange"), configchange> configchgIndex;
+```
+When a configuration change is requested for a chain currently running, the changes will be stored in this table temporarily until enough time has passed to apply the changes.
+
+***
+_**BlackList**_
+```cpp
+struct [[eosio::table]] blacklist {
+    eosio::name key;
+    uint64_t primary_key() const { return key.value; }
+};
+typedef eosio::multi_index<eosio::name("blacklist"), blacklist> blacklistIndex;
+```
+Accounts stored in this table won't be able to join the chain as producers.
+
+***
+_**Blocks Count**_
+```cpp
+struct [[eosio::table]] blockscount {
+    eosio::name key;
+    uint8_t num_blocks_failed;
+    uint8_t num_blocks_produced;
+    uint64_t primary_key() const { return key.value; }
+};
+typedef eosio::multi_index<eosio::name("blockscount"), blockscount> blockscountIndex;
+
+```
+Stores the number of blocks a producer has produced and failed in the current running round.
+
+***
+_**Current Producer**_
+```cpp
+struct [[eosio::table]] currentprod {
+    eosio::name key;
+    eosio::name producer;
+    uint64_t production_start_date_in_seconds;
+    bool has_produced_block;
+    uint64_t primary_key() const { return key.value; }
+};
+typedef eosio::multi_index<eosio::name("currentprod"), currentprod> currentprodIndex;
+```
+Stores information on the producer who has the turn of producing a block.
+
+***
+_**Pending Rewards**_
+```cpp
+struct [[eosio::table]] pendingrewards {
+    eosio::name key;
+    uint64_t reward;
+    uint64_t primary_key() const { return key.value; }
+};
+typedef eosio::multi_index<eosio::name("rewards"), pendingrewards> rewardsIndex;
+```
+Stores the reward producers haven't claimed yet.
+
+***
+_**History Validation**_
+```cpp
+struct [[eosio::table]] histval {
+    eosio::name key;
+    std::string block_hash;
+    std::vector<eosio::name> signed_producers;
+    std::vector<std::string> verify_signatures;
+    std::vector<char> packed_transaction;
+    std::string block_byte_in_hex;
+    uint64_t primary_key() const { return key.value; }
+};
+typedef eosio::multi_index<eosio::name("histval"), histval> histvalIndex;
+```
+Auxiliary table to let producers check between themselves if producers who have pledged to keep the history of the chain stored are able to validate that it is being stored.
+
+***
+_**Accounts Permissions**_
+```cpp
+struct [[eosio::table]] accperm {
+    eosio::name key;
+    std::string public_key;
+    std::string permissions;
+    uint64_t primary_key() const { return key.value; }
+};
+typedef eosio::multi_index<eosio::name("accperm"), accperm> accpermIndex;
+```
+Stores which accounts and keys have permissions of running transactions on the chain.
+
+***
+_**Verify Signatures**_
+```cpp
+struct [[eosio::table]] verifysig {
+    eosio::name key;
+    std::string block_hash;
+    std::string verify_signature;
+    std::vector<char> packed_transaction;
+    uint64_t primary_key() const { return key.value; }
+};
+typedef eosio::multi_index<eosio::name("verifysig"), verifysig> verifysigIndex;
+```
+Auxiliary table that stores producer signatures for the latest block.
+
+***
+_**Version**_
+```cpp
+struct [[eosio::table]] version {
+    eosio::name key;
+    uint32_t software_version;
+    uint64_t primary_key() const { return key.value; }
+};
+typedef eosio::multi_index<eosio::name("version"), version> versionIndex;
+```
+Stores the minimum software version needed by the nodes in order to be producers in this chain.
+
+***
+_**Warnings**_
+```cpp
+struct [[eosio::table]] warnings {
+    uint64_t key;
+    eosio::name producer;
+    uint8_t warning_type;
+    uint64_t warning_creation_date_in_seconds;
+    uint64_t producer_exit_date_in_seconds;
+    uint64_t primary_key() const { return key; }
+    uint64_t by_exit_time() const { return producer_exit_date_in_seconds; }
+};
+typedef eosio::multi_index<eosio::name("warnings"), warnings, 
+indexed_by<"byexittime"_n, const_mem_fun<warnings, uint64_t, &warnings::by_exit_time>>> warningsIndex;
+```
+Stores warnings for producers who have failed to produce blocks or validate their stored history.
+
+***
+_**Add Block Check**_
+```cpp
+struct [[eosio::table]] blockcheck {
+    eosio::name key;
+    std::string block_hash;
+    uint64_t timestamp;
+    uint64_t primary_key() const { return key.value; }
+};
+typedef eosio::multi_index<eosio::name("blockcheck"), blockcheck> blockcheckIndex;
+```
+Auxiliary table to check the time when the latest block was added.
+
+***
 
 # Token Contract
