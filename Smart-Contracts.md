@@ -69,92 +69,113 @@ Service providers run this action to remove their candidature from the chain.
 ```cpp
 [[eosio::action]] void addencryptip(eosio::name owner, eosio::name name, std::vector<std::string> encryptedIps);
 ```
+Service providers run this action to add their own ip encrypted with the different public keys of each producer that is supposed to connect to them. The different encryptions of their ip is added in the vector "encryptedIps".
 ***
 
 ```cpp
 [[eosio::action]] void updatekey(eosio::name owner, eosio::name producer, std::string publicKey);
 ```
-
+Service providers run this action when their public key needs to be updated with a new one.
 ***
 ```cpp
 [[eosio::action]] void changecprod(eosio::name owner);
 ```
+Service requester runs this action to change the current production and start a new round of block production. When the settlement time has been reached, this action will also perform all checks for the last settlement, including checking compliant producers, warnings that need to be given or changed, producers that need to be removed, payments that need to be made, etc.
 ***
 ```cpp
 [[eosio::action]] void addblock(eosio::name owner, eosio::name producer, blockbase::blockheaders block);
 ```
+Action for the current producer to add a new block header to the chain. This action doesn't confirm the block.
 ***
 ```cpp
 [[eosio::action]] void removeblisted(eosio::name owner, eosio::name producer);
 ```
+Service requester can use this action to remove accoutns from the chain blacklist.
 ***
 ```cpp
 [[eosio::action]] void stopproducing(eosio::name owner, eosio::name producer);
 ```
+Service requester can use this action to stop chain production.
 ***
 ```cpp
 [[eosio::action]] void iamready(eosio::name owner, eosio::name producer);
 ```
+Action used by service providers when chaining the chain to signal they are ready to start production in the chain.
 ***
 ```cpp
 [[eosio::action]] void resetreward(eosio::name sidechain, eosio::name claimer);
 ```
+Action that can only be used by the token contract to reset rewards after they have been claimed.
 ***
 ```cpp
 [[eosio::action]] void verifyblock(eosio::name owner, eosio::name producer, std::string blockHash);
 ```
+Action linked to the multi signature permission "verifyblock" that is used by the service providers in the network to confirm the latest block header added to the chain as valid.
 ***
 ```cpp
 [[eosio::action]] void endservice(eosio::name owner);
 ```
+Action that can be used by the service requester to delete all tables used by the chain and end the service.
 ***
 ```cpp
 [[eosio::action]] void blacklistprod(eosio::name owner);
 ```
+Action used to add a producer to the blacklist.
 ***
 ```cpp
 [[eosio::action]] void reqhistval(eosio::name owner, eosio::name producer, std::string blockHash);
 ```
+Service requester runs this action to add a history validation request. Producers that have been requested to validate their history must do it or else they will receive a warning.
 ***
 ```cpp
 [[eosio::action]] void addblckbyte(eosio::name owner, eosio::name producer, std::string byteInHex, std::vector<char> packedTransaction);
 ```
+A service provider that has been requested to validate their stored history uses this action to add the block byte linked to the request in order for other providers to validate that the given block byte is valid.
 ***
 ```cpp
 [[eosio::action]] void addhistsig(eosio::name owner, eosio::name producer, eosio::name producerToValidade, std::string verifySignature, std::vector<char> packedTransaction);
 ```
+Used by service providers to sign a valid history request answer.
 ***
 ```cpp
 [[eosio::action]] void histvalidate(eosio::name owner, eosio::name producer, std::string blockHash);
 ```
+When enough signatures have been collected, a service provider that has a history validation request will use this action to validate the stored history.
 ***
 ```cpp
 [[eosio::action]] void addaccperm(eosio::name owner, eosio::name account, std::string publicKey, std::string permissions);
 ```
+Service requester uses this action to add accounts and keys with permissions to run queries on the BlockBase database associated with the chain.
 ***
 ```cpp
 [[eosio::action]] void remaccperm(eosio::name owner, eosio::name account);
 ```
+Action used to remove account permissions.
 ***
 ```cpp
 [[eosio::action]] void addversig(eosio::name owner, eosio::name account, std::string blockHash, std::string verifySignature, std::vector<char> packedTransaction);
 ```
+Service providers use this action to sign the latest block header added to the chain as valid.
 ***
 ```cpp
 [[eosio::action]] void exitrequest(eosio::name owner, eosio::name account);
 ```
+Service providers can use this action to make a request to exit block production. After the request has been made it will take one full day before they will exit the chain during the following settlement.
 ***
 ```cpp
 [[eosio::action]] void addreseats(eosio::name owner, std::vector<blockbase::reservedseat> seatsToAdd);
 ```
+Service requesters can use this action to add reserved seats for producers in their chain.
 ***
 ```cpp
 [[eosio::action]] void rreservseats(eosio::name owner, std::vector<eosio::name> seatsToRemove);
 ```
+Service requesters can use this action to remove reserved seats for producers in their chain.
 ***
 ```cpp
 [[eosio::action]] void alterconfig(eosio::name owner, blockbase::configchange infoChangeJson);
 ```
+Service requesters can use this action to alter the chain configurations after the chain has started running. These changes will take effect after one full day has passed and the settlement period of the chain has been reached.
 
 ## Tables
 
